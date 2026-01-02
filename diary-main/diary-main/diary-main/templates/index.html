@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дневник программиста</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="logo" width="30" height="30">
+    </header>
+    <main>
+        <h1>Мои записи</h1>
+        <ul class="cards-list">
+            {% for el in cards %}
+            <li class="card">
+                <a href="/card/{{el.id}}">
+                    <h2>{{el.title}}</h2>
+                    <p>{{el.subtitle}}</p>
+                </a>
+            </li>
+            {% endfor %}
+            <li class="card card--create">
+                <a href="{{ url_for('create') }}">Создать новую запись</a>
+            </li>
+        </ul>
+    </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание карточки</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="logo" width="30" height="30">
+    </header>
+    <main>
+        <h1>Создать карточку</h1>
+        <form action="{{ url_for('form_create') }}" method="post">
+            <label for="title">Заголовок</label>
+            <input type="text" name="title" id="title" required>
+
+            <label for="subtitle">Подзаголовок</label>
+            <input type="text" name="subtitle" id="subtitle" required>
+
+            <label for="text">Текст</label>
+            <textarea name="text" id="text" required></textarea>
+
+            <button type="submit">Сохранить</button>
+        </form>
+    </main>
+</body>
+</html>

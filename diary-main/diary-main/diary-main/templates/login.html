@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | Дневник программиста</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="logo" width="30" height="30">
+    </header>
+    <main class="main-login">
+        <form action="{{ url_for('login') }}" method="POST" class="login">
+            <h2>Вход</h2>
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" placeholder="Введите email" required>
+
+            <label for="password">Пароль</label>
+            <input type="password" name="password" id="password" placeholder="Введите пароль" required>
+
+            <button type="submit" class="form__button">Войти</button>
+            <a href="/reg" class="form__button reg__link">Зарегистрироваться</a>
+        </form>
+    </main>
+</body>
+</html>
